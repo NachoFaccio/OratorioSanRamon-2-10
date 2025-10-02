@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>San Ramón</title>
+  <link rel="stylesheet" href="proyecto.css" />
+  <link rel="shortcut icon" href="Screenshot SAN RAMNO.jpg" type="image/x-icon">
+</head>
+<body>
+
+  <header>
+    <div class="logo">Oratorio San Ramón</div>
+    <nav>
+      <a href="tardes.html">Tardes</a>
+      <a href="ayuda.html">Pedir Ayuda</a>
+      <a href="capilla.html">Capilla</a>
+      <a href="indumentaria.html">Indumentaria</a>
+      <a href="NuevoAnimador.html">¿Cómo ser animador?</a>
+    </nav>
+    <a href="donarahora.html"><button class="donar-btn">Donar ahora</button></a>  </header>
+
+  <section class="hero" id="inicio">
+     <h1><strong><b>Bienvenidos a la página del Oratorio San Ramón</b></strong></h1>
+    <p>Un espacio para compartir, ayudar y transformar vidas</p>
+  </section>
+
+ <section class="carrusel-proyectos" id="actividades">
+  <h2>Próximas Actividades</h2>
+  <div class="carrusel-css">
+    <input type="radio" name="carrusel" id="slide1" checked>
+    <input type="radio" name="carrusel" id="slide2">
+    <input type="radio" name="carrusel" id="slide3">
+    <input type="radio" name="carrusel" id="slide4">
+
+    <div class="slides">
+      <div class="carta slide1">
+        <h3>Catequesis</h3>
+        <p>Viernes 8/08 · 9:00 hs</p>
+      </div>
+      <div class="carta slide2">
+        <h3>Encuentro en salón parroquial</h3>
+        <p>Viernes 8/08 · 19:00 hs</p>
+      </div>
+      <div class="carta slide3">
+        <h3>Oratorio</h3>
+        <p>Sábado 9/08 · 15:00 hs</p>
+      </div>
+      <div class="carta slide4">
+        <h3>Misa</h3>
+        <p>Sábado 10/08 · 18:00 hs</p>
+      </div>
+    </div>
+
+    <div class="carrusel-dots">
+      <label for="slide1"></label>
+      <label for="slide2"></label>
+      <label for="slide3"></label>
+      <label for="slide4"></label>
+    </div>
+  </div>
+</section>
+
+  <script>
+    const carrusel = document.querySelector('.carrusel-items');
+    const btnPrev = document.querySelector('.carrusel-btn.prev');
+    const btnNext = document.querySelector('.carrusel-btn.next');
+    const cards = document.querySelectorAll('.carta');
+    const dotContainer = document.getElementById('carrusel-dots');
+
+    let currentIndex = 0;
+    const cardWidth = 320;
+    const totalItems = cards.length;
+
+    for (let i = 0; i < totalItems; i++) {
+      const dot = document.createElement('span');
+      dot.addEventListener('click', () => {
+        currentIndex = i;
+        function updateCarrusel() {
+  const offset = currentIndex * -cardWidth;
+  carrusel.style.transform = `translateX(${offset}px)`;
+  updateDots();
+}
+        restartAutoSlide();
+      });
+      dotContainer.appendChild(dot);
+    }
+
+    const dots = document.querySelectorAll('.carrusel-dots span');
+
+    function updateCarrusel() {
+      const offset = currentIndex * -cardWidth;
+      carrusel.style.transform = `translateX(${offset}px)`;
+      updateDots();
+    }
+    function updateDots() {
+      dots.forEach((dot, index) => {
+        dot.classList.toggle('active', index === currentIndex);
+      });
+    }
+
+    function nextSlide() {
+      currentIndex = (currentIndex + 1) % totalItems;
+      updateCarrusel();
+    }
+
+    function prevSlide() {
+      currentIndex = (currentIndex - 1 + totalItems) % totalItems;
+      updateCarrusel();
+    }
+
+    btnNext.addEventListener('click', () => {
+      nextSlide();
+      restartAutoSlide();
+    });
+
+    btnPrev.addEventListener('click', () => {
+      prevSlide();
+      restartAutoSlide();
+    });
+
+    let autoSlide = setInterval(nextSlide, 7000);
+
+    function restartAutoSlide() {
+      clearInterval(autoSlide);
+      autoSlide = setInterval(nextSlide, 7000);
+    }
+
+    updateCarrusel();
+  </script>
+
+  <footer class="footer-contacto">
+  <div class="footer-contenido">
+    <h3>Contacto</h3>
+    <div class="redes">
+      <a href="https://www.facebook.com/oratorio.sanramon" target="_blank">
+        <img src="logoface.png" alt="Facebook" class="logo-red" />
+      </a>
+      <a href="https://www.instagram.com/oratorio_sanramonpdu/" target="_blank">
+        <img src="logoinstaredondo.webp" alt="Instagram" class="logo-red" />
+      </a>
+    </div>
+    <p>Email: oratoriosanramon2016@gmail.com</p>
+    <p class="dev">Desarrollado por Ignacio Faccio Grillo</p>
+  </div>
+</footer>
+
+</body>
+</html>
